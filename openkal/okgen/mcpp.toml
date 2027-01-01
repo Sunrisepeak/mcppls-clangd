@@ -1,13 +1,14 @@
 # okgen: what the clangd ok image's build needs from outside CMake, as a program.
 #
-#   okgen build <mcpp-contract.json> <llvm-project> <host-tools> <build-dir> <response-file> <zlib>
+#   okgen build <mcpp-contract.json> <llvm-project> <host-tools> <build-dir> <response-file> <zlib> [<program> <word>...]
 #
 # reads the build's contract (mcpp's `${mcpp.contract}`: the compiler, its words and the target
 # side of `<arch>-openkal`), writes a CMake toolchain file from it, configures llvm-project for
 # that target once, builds the static libraries clangd links, and writes them, in clangd's own
 # link order, as a linker response file. <zlib> is compat.zlib-ng's tree, whose headers llvm-project
 # is configured with. openkal/clangd's build program runs it as a `prepare`
-# action, with `${mcpp.contract}` as its first argument.
+# action, with `${mcpp.contract}` as its first argument. Another program of llvm-project (`llvm`, its multi-call
+# program of compiler, linker and tools) is named after <zlib>, with the words CMake is configured with for it.
 [package]
 name    = "okgen"
 version = "0.1.0"
