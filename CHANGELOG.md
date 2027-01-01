@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- `okgen` builds the objects and libraries of any program of llvm-project, named after `<zlib>` with the words CMake is
+  configured with for it. Without a name the program is clangd, with the words it had. xim-pkgindex builds the compiler
+  of openkal (`clang`, `lld` and the binary tools in LLVM's multi-call program) with it.
+
 ## [0.0.24]
 
 - A module that includes `<Windows.h>` for a 32-bit Windows target builds
